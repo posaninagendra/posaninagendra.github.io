@@ -32,6 +32,10 @@ jobs:
 
       - name: Build static site
         run: npm run build
+        env:
+          # SHA-256 of "bud-access:<preview code>". Leave unset and /bud stays
+          # on its coming-soon screen for everyone. See README.
+          NEXT_PUBLIC_BUD_ACCESS_HASH: ${{ secrets.BUD_ACCESS_HASH }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

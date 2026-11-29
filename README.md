@@ -51,6 +51,56 @@ The site is a fully static export (`output: "export"` in `next.config.ts`) and d
 - **`.github/workflows/deploy.yml`** builds on every push to `master` and deploys `out/` via the official Pages actions.
 - One-time setup: **Settings → Pages → Source: GitHub Actions** (if not already set).
 
+## bud preview access
+
+`/bud` is an unlisted preview until launch. The plain `/bud/` URL shows a
+minimal coming-soon screen; the showcase loads only when the URL carries a
+preview code:
+
+```
+https://posaninagendra.github.io/bud/?code=<preview-code>
+```
+
+The site stores **only a SHA-256 hash** of the code (`NEXT_PUBLIC_BUD_ACCESS_HASH`),
+never the code itself. The showcase is mounted only after the code matches,
+the locked HTML contains none of its content, and the page is marked
+`noindex`. (On a static host the showcase's JavaScript is still part of the
+public build; see the note at the end.)
+
+Generate a code, link and hash:
+
+```bash
+npm run bud:code
+```
+
+Then either:
+
+- **Locally:** put the printed `NEXT_PUBLIC_BUD_ACCESS_HASH=...` in `.env.local`
+  and run `npm run dev` (or `npm run build`), or
+- **Deploy:** add the printed hash as the GitHub Actions repository secret
+  named `BUD_ACCESS_HASH` (Settings → Secrets and variables → Actions):
+
+  ```bash
+  gh secret set BUD_ACCESS_HASH --body "<printed-hash>"
+  ```
+
+  The next build picks it up.
+
+If the hash is absent, `/bud/` fails closed: everyone sees the coming-soon
+screen. To rotate access, generate a new code, update `.env.local` and/or the
+secret, and redeploy. Old links stop working, and unlocked tabs close on their
+next load because the remembered unlock is tied to the current hash.
+
+Because this is a static GitHub Pages site, the gate is a convenience for
+sharing an unlisted preview, not server-side security. Someone determined can
+inspect the JavaScript and find the showcase chunk. If the page must be
+genuinely private, use a host with password protection or encrypt the content
+instead.
+
+Unlocks are remembered in `sessionStorage`, so a tab that has opened the
+showcase can refresh it without the code; closing the tab clears that, and a
+code rotation clears it on the next load.
+
 ## Project structure
 
 ```
