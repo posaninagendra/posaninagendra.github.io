@@ -72,8 +72,8 @@ export function Projects() {
         />
 
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-faint">
-          Open a card to read the architecture, my part in it, and the stack
-          behind it — nothing else on the page moves.
+          Open a card to read more about the architecture, my part in it and
+          the stack behind it.
         </p>
 
         <div className="mt-10 grid grid-cols-1 items-start gap-5 lg:grid-cols-2">

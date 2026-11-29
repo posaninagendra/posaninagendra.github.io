@@ -27,19 +27,19 @@ const accentChip = {
 
 /** Organization logo for the rail badge, with an optional dark-mode variant swap. */
 function OrgLogo({ entry }: { entry: TimelineEntry }) {
-  return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={entry.logo.src}
-        alt={`${entry.company} logo`}
-        width={32}
-        height={32}
-        loading="lazy"
-        className={`${entry.logo.className} object-contain dark:hidden`}
-      />
-      {entry.logo.darkSrc && (
-        // eslint-disable-next-line @next/next/no-img-element
+  if (entry.logo.darkSrc) {
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={entry.logo.src}
+          alt={`${entry.company} logo`}
+          width={32}
+          height={32}
+          loading="lazy"
+          className={`${entry.logo.className} object-contain dark:hidden`}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={entry.logo.darkSrc}
           alt=""
@@ -48,8 +48,20 @@ function OrgLogo({ entry }: { entry: TimelineEntry }) {
           loading="lazy"
           className={`${entry.logo.className} hidden object-contain dark:block`}
         />
-      )}
-    </>
+      </>
+    );
+  }
+
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={entry.logo.src}
+      alt={`${entry.company} logo`}
+      width={32}
+      height={32}
+      loading="lazy"
+      className={`${entry.logo.className} object-contain`}
+    />
   );
 }
 

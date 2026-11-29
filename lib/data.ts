@@ -42,7 +42,7 @@ export const socials: Social[] = [
     href: "https://cosign.co/posaninagendra",
     icon: "cosign",
   },
-  { label: "X", href: "https://x.com/posaninagendra", icon: "x" },
+  { label: "X", href: "https://x.com/nagendraposani", icon: "x" },
   { label: "GitHub", href: "https://github.com/posaninagendra", icon: "github" },
   {
     label: "Instagram",
@@ -242,11 +242,11 @@ export const timeline: TimelineEntry[] = [
     accent: "sage",
     kind: "education",
     location: "Atlanta, Georgia",
-    span: "2016 – 2017",
+    span: "Aug 2016 – Dec 2017",
     roles: [
       {
         title: "M.S. Cybersecurity",
-        period: "2016 – Dec 2017",
+        period: "Aug 2016 – Dec 2017",
         duration: "1 yr",
         summary:
           "Graduate degree in Computer and Information Systems Security, with research on malware analysis and attribution using machine learning.",
@@ -306,11 +306,11 @@ export const timeline: TimelineEntry[] = [
     accent: "sky",
     kind: "education",
     location: "Gandhinagar, India",
-    span: "2011 – 2015",
+    span: "Aug 2011 – May 2015",
     roles: [
       {
         title: "B.Tech — ICT",
-        period: "2011 – 2015",
+        period: "Aug 2011 – May 2015",
         duration: "4 yrs",
         summary:
           "Information and Communication Technology. Teaching assistant for Data Structures & Algorithms, president of the academic committee, and a summer intern in information security at IISc Bangalore.",
