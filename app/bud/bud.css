@@ -1,0 +1,383 @@
+/* ------------------------------------------------------------------
+   bud — scoped design system for /bud only. Nothing here touches the
+   portfolio's global theme; every token lives under .bud-page.
+   The type and palette follow the app's design boards (UX v2).
+------------------------------------------------------------------- */
+
+.bud-page {
+  --bud-cream: #faf9f6;
+  --bud-cream-deep: #f3f0e9;
+  --bud-paper: #fffefb;
+  --bud-ink: #1c1b18;
+  --bud-muted: #6e685e;
+  --bud-faint: #776f62;
+  --bud-line: #e6e0d4;
+  --bud-line-strong: #d6cebf;
+
+  --bud-yellow: #ffd44a;
+  --bud-yellow-soft: #fff2c2;
+  --bud-yellow-deep: #e8b820;
+  --bud-green: #38b36a;
+  --bud-green-soft: #e2f3e8;
+  --bud-indigo: #6b5cff;
+  --bud-indigo-soft: #e9e6ff;
+  --bud-orange: #ff9838;
+  --bud-orange-soft: #ffead7;
+  --bud-blue: #6fa4f5;
+  --bud-blue-soft: #e4eefc;
+  --bud-peach: #f6e2d3;
+  --bud-lilac: #e9e4f6;
+
+  --bud-dark: #131210;
+  --bud-dark-raised: #1d1b17;
+  --bud-dark-line: #302c25;
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--bud-cream);
+  color: var(--bud-ink);
+  font-family: var(--font-bud-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.bud-page ::selection {
+  background: var(--bud-yellow);
+  color: var(--bud-ink);
+}
+
+.bud-page a:focus-visible,
+.bud-page button:focus-visible {
+  outline: 2px solid var(--bud-indigo);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.bud-serif {
+  font-family: var(--font-bud-serif), "Instrument Serif", Georgia,
+    "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+}
+
+.bud-italic {
+  font-style: italic;
+}
+
+.bud-highlight {
+  background-image: linear-gradient(
+    transparent 57%,
+    var(--bud-yellow) 57%,
+    var(--bud-yellow) 91%,
+    transparent 91%
+  );
+  padding-inline: 0.05em;
+}
+
+.bud-dark {
+  background-color: var(--bud-dark);
+  color: #f4f0e7;
+}
+
+.bud-hero-glow {
+  background-image:
+    radial-gradient(38rem 30rem at 82% 16%, rgba(255, 212, 74, 0.24), transparent 68%),
+    radial-gradient(30rem 24rem at 4% 4%, rgba(107, 92, 255, 0.09), transparent 70%),
+    radial-gradient(40rem 30rem at 50% 100%, rgba(56, 179, 106, 0.07), transparent 70%);
+}
+
+/* Fine paper grain over the whole page — keeps the cream alive without
+   competing with screenshots. */
+.bud-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+.bud-shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .bud-shell {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .bud-shell {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .bud-shell {
+    max-width: 82rem;
+  }
+}
+
+/* ---------- motion ---------- */
+
+@keyframes bud-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--bud-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-11px) rotate(var(--bud-rot, 0deg));
+  }
+}
+
+@keyframes bud-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bud-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.06);
+  }
+  97% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bud-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes bud-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+@keyframes bud-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bud-agent-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(127, 211, 161, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(127, 211, 161, 0);
+  }
+}
+
+@keyframes bud-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bud-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.bud-float {
+  animation: bud-float 9s ease-in-out infinite;
+  animation-delay: var(--bud-delay, 0s);
+}
+
+.bud-ring {
+  animation: bud-spin 70s linear infinite;
+}
+
+.bud-ring-slow {
+  animation: bud-spin 110s linear infinite reverse;
+}
+
+.bud-breathe {
+  animation: bud-breathe 9s ease-in-out infinite;
+}
+
+.bud-agent-ring {
+  animation: bud-agent-ring 3.6s ease-in-out infinite;
+}
+
+.bud-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bud-blink 6.5s infinite;
+}
+
+.bud-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bud-marquee 46s linear infinite;
+}
+
+.bud-marquee:hover .bud-marquee-track,
+.bud-marquee:focus-within .bud-marquee-track {
+  animation-play-state: paused;
+}
+
+.bud-flow {
+  stroke-dasharray: 5 7;
+  animation: bud-dash 9s linear infinite;
+}
+
+.bud-flow-slow {
+  stroke-dasharray: 4 8;
+  animation: bud-dash 16s linear infinite;
+}
+
+.bud-progress {
+  transform-origin: left center;
+  animation: bud-progress 7s linear forwards;
+}
+
+.bud-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* ---------- surface helpers ---------- */
+
+.bud-phone-shadow {
+  box-shadow:
+    0 1px 1px rgba(28, 27, 24, 0.08),
+    0 22px 45px -18px rgba(28, 27, 24, 0.34),
+    0 60px 120px -50px rgba(28, 27, 24, 0.42);
+}
+
+.bud-soft-shadow {
+  box-shadow:
+    0 1px 1px rgba(28, 27, 24, 0.04),
+    0 10px 26px -14px rgba(28, 27, 24, 0.18);
+}
+
+.bud-lift {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bud-lift:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(28, 27, 24, 0.05),
+    0 24px 44px -22px rgba(28, 27, 24, 0.28);
+}
+
+.bud-phone-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.bud-phone-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+.bud-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.35rem;
+  background: var(--bud-cream-deep);
+  outline: 1px solid rgba(28, 27, 24, 0.09);
+  outline-offset: -1px;
+  box-shadow:
+    0 1px 2px rgba(28, 27, 24, 0.07),
+    0 2px 8px rgba(28, 27, 24, 0.04),
+    0 26px 52px -26px rgba(28, 27, 24, 0.42);
+}
+
+.bud-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bud-phone-frame {
+  border-radius: 2.6rem;
+  background: var(--bud-dark);
+  padding: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bud-phone-frame > img {
+  border-radius: 2.25rem;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bud-dashed {
+  border: 1.5px dashed var(--bud-line-strong);
+}
+
+/* Scrolling anchor sections clear the sticky nav. */
+.bud-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bud-float,
+  .bud-ring,
+  .bud-ring-slow,
+  .bud-breathe,
+  .bud-agent-ring,
+  .bud-eye,
+  .bud-marquee-track,
+  .bud-flow,
+  .bud-flow-slow,
+  .bud-progress {
+    animation: none !important;
+  }
+
+  .bud-lift,
+  .bud-lift:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .bud-page {
+    scroll-behavior: auto;
+  }
+}
